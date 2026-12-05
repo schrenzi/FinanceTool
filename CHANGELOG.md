@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.9.1
+
+- **Design**: Dark Mode — dunkle Farbgebung mit dezenten, modernen Akzentfarben
+- **Design**: Angepasste Chart-Farben (heller/leuchtender) für bessere Lesbarkeit auf dunklem Hintergrund
+- **Design**: Alle Inline-Styles auf CSS-Variablen umgestellt für konsistentes Theming
+
 ## v0.9.0
 
 - **Design**: Visuelles Redesign — Inter-Font, modernere Farbpalette, feinere Schatten und Borders

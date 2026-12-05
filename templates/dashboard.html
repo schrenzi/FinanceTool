@@ -104,7 +104,7 @@
                     <strong>{{ "%.2f"|format(cc.total) }} &euro;</strong>
                 </div>
                 <div class="progress mb-3" style="height: 6px;">
-                    <div class="progress-bar" style="width: {{ (cc.total / totals.total_expenses * 100) if totals.total_expenses > 0 else 0 }}%; background: #283593;"></div>
+                    <div class="progress-bar" style="width: {{ (cc.total / totals.total_expenses * 100) if totals.total_expenses > 0 else 0 }}%;"></div>
                 </div>
                 {% endif %}
                 {% endfor %}
@@ -132,7 +132,7 @@
 
     var labels = [];
     var values = [];
-    var fixkostenColors = ['#1a237e', '#283593', '#3949ab', '#5c6bc0', '#7986cb', '#9fa8da', '#c5cae9'];
+    var fixkostenColors = ['#6c7bf0', '#5563d4', '#8b9cf5', '#a3b0f7', '#7e8ef2', '#9ba8f5', '#bcc5f9'];
     var sliceColors = [];
     var idx = 0;
 
@@ -146,17 +146,17 @@
     var varLabel = 'Var. Ausgaben' + (varExpensesIsAvg ? ' (3-MonatsØ)' : ' (Pauschal)');
     labels.push(varLabel);
     values.push(varExpenses);
-    sliceColors.push('#0277bd');
+    sliceColors.push('#38bdf8');
 
     if (sparrate > 0) {
         labels.push('Sparrate');
         values.push(sparrate);
-        sliceColors.push('#2e7d32');
+        sliceColors.push('#34d399');
     }
     if (etfRate > 0) {
         labels.push('ETF-Sparplan');
         values.push(etfRate);
-        sliceColors.push('#6a1b9a');
+        sliceColors.push('#a78bfa');
     }
 
     var total = values.reduce(function(a, b) { return a + b; }, 0);
@@ -169,14 +169,14 @@
             datasets: [{
                 data: values,
                 backgroundColor: sliceColors,
-                borderWidth: 2, borderColor: '#fff',
+                borderWidth: 2, borderColor: '#1c1f2e',
             }]
         },
         options: {
             responsive: true,
             layout: { padding: 4 },
             plugins: {
-                legend: { position: 'bottom', labels: { padding: 12 } },
+                legend: { position: 'bottom', labels: { padding: 12, color: '#a0a5b8' } },
                 tooltip: {
                     callbacks: {
                         label: function(ctx) {

@@ -155,9 +155,9 @@
     var events = [];
 
     var COLORS = {
-        nutzkonto: '#00838f',
-        sparkonto: '#1565c0',
-        anlegekonto: '#6a1b9a',
+        nutzkonto: '#22d3ee',
+        sparkonto: '#60a5fa',
+        anlegekonto: '#a78bfa',
     };
 
     function fmt(val) {
@@ -186,7 +186,7 @@
                 : '<span class="badge bg-danger">Ausgabe</span>';
             var recLabel = ev.recurring ? 'ab' : 'im';
             var monthLabel = (ev.month < 10 ? '0' : '') + ev.month + '/' + ev.year;
-            html += '<div class="d-flex align-items-center gap-2 mb-1 py-1 px-2 rounded" style="background:#f8f9fa;">' +
+            html += '<div class="d-flex align-items-center gap-2 mb-1 py-1 px-2 rounded" style="background:var(--bg-elevated);">' +
                 badge +
                 '<span class="flex-grow-1"><strong>' + ev.desc + '</strong> — ' + fmt(ev.amount) + ' ' + recLabel + ' ' + monthLabel +
                 (ev.recurring ? ' <i class="bi bi-arrow-repeat text-muted" title="Laufend"></i>' : '') + '</span>' +
@@ -342,7 +342,7 @@
                             maintainAspectRatio: false,
                             interaction: { intersect: false, mode: 'index' },
                             plugins: {
-                                legend: { position: 'top' },
+                                legend: { position: 'top', labels: { color: '#a0a5b8' } },
                                 tooltip: {
                                     callbacks: {
                                         label: function(ctx) {
@@ -352,11 +352,12 @@
                                 }
                             },
                             scales: {
-                                x: { ticks: { maxRotation: 45, minRotation: 45 } },
+                                x: { ticks: { maxRotation: 45, minRotation: 45, color: '#8b90a0' }, grid: { color: 'rgba(255,255,255,0.06)' } },
                                 y: {
                                     beginAtZero: false,
-                                    title: { display: !isMobile, text: 'Euro (€)' },
-                                    ticks: { callback: function(val) { return val.toLocaleString('de-DE') + ' €'; } }
+                                    title: { display: !isMobile, text: 'Euro (€)', color: '#a0a5b8' },
+                                    ticks: { color: '#8b90a0', callback: function(val) { return val.toLocaleString('de-DE') + ' €'; } },
+                                    grid: { color: 'rgba(255,255,255,0.06)' }
                                 }
                             }
                         }
@@ -373,18 +374,18 @@
 
                     if (isYearly && lastWasMonthly) {
                         tbody.insertAdjacentHTML('beforeend',
-                            '<tr><td colspan="10" class="text-center text-muted py-1" style="background:#e8eaf6;font-size:0.8rem;"><i class="bi bi-three-dots me-1"></i>Jahresübersicht</td></tr>');
+                            '<tr><td colspan="10" class="text-center text-muted py-1" style="background:var(--bg-elevated);font-size:0.8rem;"><i class="bi bi-three-dots me-1"></i>Jahresübersicht</td></tr>');
                         lastWasMonthly = false;
                     }
 
-                    var trClass = i === 0 ? ' class="table-active"' : (isYearly ? ' style="background:#f3e5f5;"' : '');
+                    var trClass = i === 0 ? ' class="table-active"' : (isYearly ? ' style="background:var(--bg-elevated);"' : '');
                     var row = '<tr' + trClass + '>' +
                         '<td><strong>' + m.label + '</strong>' +
                         (i === 0 ? ' <span class="badge bg-primary">Aktuell</span>' : '') +
-                        (isYearly ? ' <span class="badge" style="background:#6a1b9a;color:#fff;">Jahr</span>' : '') + '</td>' +
+                        (isYearly ? ' <span class="badge" style="background:var(--invest);color:#fff;">Jahr</span>' : '') + '</td>' +
                         '<td class="text-end text-income d-none d-md-table-cell">' + fmt(m.income) + '</td>' +
                         '<td class="text-end text-expense d-none d-md-table-cell">' + fmt(m.expenses) + '</td>' +
-                        '<td class="text-end d-none d-md-table-cell" style="color:#e65100">' + fmt(m.var_expenses) + '</td>' +
+                        '<td class="text-end d-none d-md-table-cell" style="color:var(--accent-orange)">' + fmt(m.var_expenses) + '</td>' +
                         '<td class="text-end d-none d-md-table-cell">' + (m.boost !== 0 ? '<span class="' + (m.boost > 0 ? 'text-income' : 'text-expense') + '">' + fmt(m.boost) + '</span>' : '-') + '</td>' +
                         '<td class="text-end">' + fmt(m.nutzkonto) + '</td>' +
                         '<td class="text-end">' + fmt(m.sparkonto) + '</td>' +
@@ -397,7 +398,7 @@
 
                 if (payload && Object.keys(payload).length > 0) {
                     document.getElementById('wiStatus').textContent = 'Simulation aktiv';
-                    document.getElementById('wiStatus').style.color = '#6a1b9a';
+                    document.getElementById('wiStatus').style.color = 'var(--invest)';
                 } else {
                     document.getElementById('wiStatus').textContent = '';
                 }

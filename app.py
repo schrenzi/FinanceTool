@@ -46,8 +46,12 @@ OUTING_CATEGORIES = [
     ("digitale_geraete", "Digitale Geräte", "bi-laptop"),
     ("arzt", "Arzt / Gesundheit", "bi-heart-pulse"),
     ("koerperpflege", "Friseur / Körperpflege", "bi-scissors"),
+    ("geschenke", "Geschenke", "bi-gift"),
+    ("sparuebertrag", "Sparübertrag", "bi-safe"),
     ("sonstiges", "Sonstiges", "bi-three-dots"),
 ]
+
+EXCLUDED_FROM_VAR_EXPENSES = {"sparuebertrag"}
 
 COST_CENTER_ICONS = [
     ("bi-house-door", "Wohnen"),
@@ -139,6 +143,7 @@ def get_tagebuch_month_total(year, month):
     return sum(
         e.amount for e in DailyExpense.query
         .filter(DailyExpense.date >= first, DailyExpense.date <= last).all()
+        if e.category not in EXCLUDED_FROM_VAR_EXPENSES
     )
 
 

@@ -1,25 +1,34 @@
 :root {
-    --bg: #f4f6fa;
-    --surface: #ffffff;
-    --border: #e8ecf1;
-    --text: #1a1d23;
-    --text-muted: #6b7280;
-    --primary: #2d3a8c;
-    --primary-light: #3b4caa;
-    --income: #16a34a;
-    --income-bg: linear-gradient(135deg, #ecfdf5, #d1fae5);
-    --expense: #dc2626;
-    --expense-bg: linear-gradient(135deg, #fef2f2, #fecaca);
-    --savings: #2563eb;
-    --savings-bg: linear-gradient(135deg, #eff6ff, #bfdbfe);
-    --invest: #7c3aed;
-    --invest-bg: linear-gradient(135deg, #f5f3ff, #ddd6fe);
-    --free: #0891b2;
-    --free-bg: linear-gradient(135deg, #ecfeff, #a5f3fc);
+    --bg: #0f1117;
+    --bg-elevated: #161822;
+    --surface: #1c1f2e;
+    --surface-hover: #232738;
+    --border: #2a2e3f;
+    --border-light: #353a4f;
+    --text: #e8eaf0;
+    --text-muted: #8b90a0;
+    --text-secondary: #a0a5b8;
+    --primary: #6c7bf0;
+    --primary-dim: #5563d4;
+    --primary-glow: rgba(108,123,240,0.15);
+    --income: #34d399;
+    --income-dim: rgba(52,211,153,0.12);
+    --expense: #f87171;
+    --expense-dim: rgba(248,113,113,0.12);
+    --savings: #60a5fa;
+    --savings-dim: rgba(96,165,250,0.12);
+    --invest: #a78bfa;
+    --invest-dim: rgba(167,139,250,0.12);
+    --free: #22d3ee;
+    --free-dim: rgba(34,211,238,0.12);
+    --accent-orange: #fb923c;
+    --accent-orange-dim: rgba(251,146,60,0.12);
+    --accent-pink: #f472b6;
+    --accent-pink-dim: rgba(244,114,182,0.12);
     --radius: 0.875rem;
     --radius-sm: 0.5rem;
-    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
-    --shadow-md: 0 4px 12px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.04);
+    --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.2);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.35), 0 1px 4px rgba(0,0,0,0.2);
 }
 
 body {
@@ -34,14 +43,16 @@ body {
 .navbar {
     padding-top: calc(env(safe-area-inset-top) + 12px);
     padding-bottom: 12px;
-    background: linear-gradient(135deg, #1e2a6e, var(--primary)) !important;
-    box-shadow: 0 2px 12px rgba(30,42,110,0.25);
+    background: var(--bg-elevated) !important;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 12px rgba(0,0,0,0.4);
 }
 
 .navbar-brand {
     font-size: 1.2rem;
     font-weight: 700;
     letter-spacing: -0.01em;
+    color: var(--text) !important;
 }
 
 .navbar .nav-link {
@@ -50,14 +61,25 @@ body {
     padding: 0.5rem 0.85rem;
     border-radius: var(--radius-sm);
     transition: background 0.15s;
+    color: var(--text-muted) !important;
 }
 
 .navbar .nav-link:hover {
-    background: rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.06);
+    color: var(--text) !important;
 }
 
 .navbar .nav-link.active {
-    background: rgba(255,255,255,0.18);
+    background: var(--primary-glow);
+    color: var(--primary) !important;
+}
+
+.navbar-toggler {
+    border-color: var(--border) !important;
+}
+
+.navbar-toggler-icon {
+    filter: invert(0.7);
 }
 
 /* --- Cards --- */
@@ -65,23 +87,33 @@ body {
     border: 1px solid var(--border);
     box-shadow: var(--shadow);
     border-radius: var(--radius);
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
     background: var(--surface);
+    color: var(--text);
 }
 
 .card:hover {
     box-shadow: var(--shadow-md);
+    border-color: var(--border-light);
 }
 
 .card-header {
     border-radius: var(--radius) var(--radius) 0 0 !important;
     border-bottom: 1px solid var(--border);
     padding: 0.875rem 1.25rem;
+    background: var(--surface) !important;
+    color: var(--text);
+}
+
+.card-header.bg-white,
+.card-header.bg-light {
+    background: var(--surface) !important;
 }
 
 .card-header h5,
 .card-header h6 {
     font-weight: 600;
+    color: var(--text);
 }
 
 .card-body {
@@ -112,21 +144,21 @@ body {
 .stat-card .stat-icon {
     font-size: 1.75rem;
     margin-bottom: 0.4rem;
-    opacity: 0.6;
+    opacity: 0.7;
 }
 
 /* --- Semantic Colors --- */
-.text-income { color: var(--income); }
-.text-expense { color: var(--expense); }
-.text-savings { color: var(--savings); }
-.text-invest { color: var(--invest); }
-.text-free { color: var(--free); }
+.text-income { color: var(--income) !important; }
+.text-expense { color: var(--expense) !important; }
+.text-savings { color: var(--savings) !important; }
+.text-invest { color: var(--invest) !important; }
+.text-free { color: var(--free) !important; }
 
-.bg-income { background: var(--income-bg); }
-.bg-expense { background: var(--expense-bg); }
-.bg-savings { background: var(--savings-bg); }
-.bg-invest { background: var(--invest-bg); }
-.bg-free { background: var(--free-bg); }
+.bg-income { background: var(--income-dim) !important; border: 1px solid rgba(52,211,153,0.15); }
+.bg-expense { background: var(--expense-dim) !important; border: 1px solid rgba(248,113,113,0.15); }
+.bg-savings { background: var(--savings-dim) !important; border: 1px solid rgba(96,165,250,0.15); }
+.bg-invest { background: var(--invest-dim) !important; border: 1px solid rgba(167,139,250,0.15); }
+.bg-free { background: var(--free-dim) !important; border: 1px solid rgba(34,211,238,0.15); }
 
 /* --- Account Cards --- */
 .account-card {
@@ -137,6 +169,7 @@ body {
 .account-card .card-body h4 {
     font-size: 1.4rem;
     letter-spacing: -0.02em;
+    color: var(--text);
 }
 
 .account-card.nutzkonto { border-left-color: var(--free); }
@@ -144,21 +177,39 @@ body {
 .account-card.anlegekonto { border-left-color: var(--invest); }
 
 /* --- Tables --- */
+.table {
+    color: var(--text);
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: var(--surface-hover);
+    --bs-table-striped-bg: var(--surface-hover);
+}
+
 .table th {
     font-weight: 600;
     font-size: 0.78rem;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--text-muted);
-    border-bottom-width: 1px;
+    border-bottom: 1px solid var(--border);
 }
 
 .table td {
     vertical-align: middle;
+    border-bottom-color: var(--border);
 }
 
 .table-hover tbody tr:hover {
-    background-color: #f8fafc;
+    background-color: var(--surface-hover);
+}
+
+.table-light {
+    --bs-table-bg: var(--bg-elevated);
+    --bs-table-border-color: var(--border);
+    color: var(--text-muted);
+}
+
+.table-active {
+    --bs-table-accent-bg: var(--primary-glow);
 }
 
 /* --- Badges --- */
@@ -168,22 +219,36 @@ body {
     gap: 0.35rem;
     padding: 0.3rem 0.7rem;
     border-radius: 2rem;
-    background: #eef1f8;
+    background: var(--primary-glow);
     color: var(--primary);
     font-size: 0.82rem;
     font-weight: 550;
 }
 
+.badge.bg-success {
+    background: var(--income-dim) !important;
+    color: var(--income) !important;
+}
+
+.badge.bg-danger {
+    background: var(--expense-dim) !important;
+    color: var(--expense) !important;
+}
+
 /* --- Progress Bars --- */
 .progress {
     border-radius: 1rem;
-    background-color: #eef1f8;
+    background-color: var(--bg-elevated);
     height: 5px;
+}
+
+.progress-bar {
+    background: var(--primary) !important;
 }
 
 /* --- Buttons --- */
 .btn-finance {
-    background: linear-gradient(135deg, #1e2a6e, var(--primary-light));
+    background: var(--primary);
     color: #fff;
     border: none;
     font-weight: 600;
@@ -193,31 +258,121 @@ body {
 }
 
 .btn-finance:hover {
-    background: linear-gradient(135deg, var(--primary), #4a5cc7);
+    background: var(--primary-dim);
     color: #fff;
     transform: translateY(-1px);
-    box-shadow: 0 2px 8px rgba(45,58,140,0.25);
+    box-shadow: 0 4px 12px rgba(108,123,240,0.3);
 }
 
 .btn-finance:active {
     transform: translateY(0);
 }
 
+.btn-success {
+    background: var(--income) !important;
+    border-color: var(--income) !important;
+}
+
+.btn-success:hover {
+    background: #2cb886 !important;
+    border-color: #2cb886 !important;
+}
+
+.btn-outline-secondary {
+    color: var(--text-muted);
+    border-color: var(--border);
+}
+
+.btn-outline-secondary:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-light);
+    color: var(--text);
+}
+
+.btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary-glow);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-outline-danger {
+    color: var(--expense);
+    border-color: rgba(248,113,113,0.3);
+}
+
+.btn-outline-danger:hover {
+    background: var(--expense-dim);
+    color: var(--expense);
+    border-color: var(--expense);
+}
+
+.btn-sm.btn-link {
+    color: var(--text-muted) !important;
+}
+
+.btn-sm.btn-link:hover {
+    color: var(--text) !important;
+}
+
+.btn-secondary {
+    background: var(--surface-hover);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.btn-close {
+    filter: invert(0.7);
+}
+
 /* --- Form Controls --- */
 .form-control, .form-select {
     border-radius: var(--radius-sm);
     border-color: var(--border);
+    background-color: var(--bg-elevated);
+    color: var(--text);
     transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .form-control:focus, .form-select:focus {
-    border-color: var(--primary-light);
-    box-shadow: 0 0 0 3px rgba(45,58,140,0.1);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-glow);
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+    opacity: 0.6;
 }
 
 .form-label {
     font-weight: 500;
     font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.form-text {
+    color: var(--text-muted);
+}
+
+.form-check-input {
+    background-color: var(--bg-elevated);
+    border-color: var(--border);
+}
+
+.form-check-input:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.input-group-text {
+    background-color: var(--bg-elevated);
+    border-color: var(--border);
     color: var(--text-muted);
 }
 
@@ -228,13 +383,108 @@ body {
     font-weight: 500;
 }
 
+.alert-success {
+    background: var(--income-dim);
+    color: var(--income);
+}
+
+/* --- Modals --- */
+.modal-content {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.modal-header {
+    border-bottom-color: var(--border);
+}
+
+.modal-footer {
+    border-top-color: var(--border);
+}
+
 /* --- Entry Items --- */
 .entry-item {
     transition: background 0.15s;
+    border-bottom-color: var(--border) !important;
 }
 
 .entry-item:hover {
-    background-color: #f8fafc;
+    background-color: var(--surface-hover);
+}
+
+/* --- Misc Overrides --- */
+.bg-light {
+    background-color: var(--bg-elevated) !important;
+}
+
+.border-bottom {
+    border-bottom-color: var(--border) !important;
+}
+
+.border-top {
+    border-top-color: var(--border) !important;
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+strong {
+    color: var(--text);
+}
+
+.fw-bold {
+    color: var(--text);
+}
+
+a {
+    color: var(--primary);
+}
+
+a:hover {
+    color: var(--primary-dim);
+}
+
+/* Card headers with gradient - override to dark */
+.card-header.text-white,
+.card-header[style*="background"] {
+    background: var(--bg-elevated) !important;
+    border-bottom: 1px solid var(--border);
+    color: var(--text) !important;
+}
+
+.card-header.text-white h5 {
+    color: var(--primary) !important;
+}
+
+/* Info cards on accounts page */
+.card[style*="background: #e0f7fa"],
+.card[style*="background: #e3f2fd"],
+.card[style*="background: #f3e5f5"] {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+}
+
+/* Tagebuch stat cards with inline styles */
+.card[style*="background: linear-gradient(135deg, #fff3e0"] {
+    background: var(--accent-orange-dim) !important;
+    border: 1px solid rgba(251,146,60,0.15) !important;
+}
+
+.card[style*="background: linear-gradient(135deg, #fff3e0"] .stat-value,
+.card[style*="background: linear-gradient(135deg, #fff3e0"] .stat-icon {
+    color: var(--accent-orange) !important;
+}
+
+.card[style*="background: linear-gradient(135deg, #fce4ec"] {
+    background: var(--accent-pink-dim) !important;
+    border: 1px solid rgba(244,114,182,0.15) !important;
+}
+
+.card[style*="background: linear-gradient(135deg, #fce4ec"] .stat-value,
+.card[style*="background: linear-gradient(135deg, #fce4ec"] .stat-icon {
+    color: var(--accent-pink) !important;
 }
 
 /* --- Chart Container --- */
@@ -261,6 +511,18 @@ h4 .bi {
 
 .fw-medium {
     font-weight: 500;
+}
+
+/* Collapse panels */
+.collapse .card-body,
+.collapsing .card-body {
+    background: var(--surface);
+}
+
+/* Prognosis yearly separator */
+tr[style*="background:#e8eaf6"],
+tr[style*="background:#f3e5f5"] {
+    background: var(--bg-elevated) !important;
 }
 
 /* --- Responsive --- */
