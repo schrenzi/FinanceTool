@@ -143,6 +143,15 @@ def get_tagebuch_month_total(year, month):
     return sum(
         e.amount for e in DailyExpense.query
         .filter(DailyExpense.date >= first, DailyExpense.date <= last).all()
+    )
+
+
+def get_tagebuch_var_expenses(year, month):
+    first = date(year, month, 1)
+    last = date(year, month, monthrange(year, month)[1])
+    return sum(
+        e.amount for e in DailyExpense.query
+        .filter(DailyExpense.date >= first, DailyExpense.date <= last).all()
         if e.category not in EXCLUDED_FROM_VAR_EXPENSES
     )
 
@@ -205,7 +214,7 @@ def get_variable_expenses_avg():
     for i in range(1, 4):
         m = (today.month - i - 1) % 12 + 1
         y = today.year + (today.month - i - 1) // 12
-        total = get_tagebuch_month_total(y, m)
+        total = get_tagebuch_var_expenses(y, m)
         if total >= 300:
             uses_real_data = True
             totals.append(total)
@@ -464,7 +473,7 @@ def tagebuch():
                .order_by(DailyExpense.date.desc(), DailyExpense.id.desc())
                .all())
 
-    total = sum(e.amount for e in entries)
+    total = sum(e.amount for e in entries if e.category not in EXCLUDED_FROM_VAR_EXPENSES)
     today = date.today()
     if year == today.year and month == today.month:
         days_elapsed = today.day
